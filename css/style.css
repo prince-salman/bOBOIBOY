@@ -117,7 +117,7 @@ th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; font-s
 th { background-color: #f1f5f9; font-weight: bold; color: #0f172a; }
 tr:hover { background-color: #fff3e0; }
 
-/* Forms (PPT 03) */
+/* Forms & Interactive Validation (Project 2) */
 .form-group { margin-bottom: 14px; }
 .form-group label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 5px; }
 .form-control {
@@ -129,7 +129,23 @@ tr:hover { background-color: #fff3e0; }
   background-color: #ffffff;
 }
 .form-control:focus { outline: none; border-color: #e65100; }
+.input-focus { border-color: #e65100; background-color: #fffaf5; }
+.input-error { border-color: #dc2626; background-color: #fef2f2; }
+.input-valid { border-color: #16a34a; }
+.field-msg { display: block; font-size: 12px; margin-top: 4px; color: #64748b; min-height: 16px; }
+.field-msg.error { color: #dc2626; font-weight: bold; }
+.field-msg.valid { color: #15803d; font-weight: bold; }
 .radio-group label, .checkbox-group label { font-weight: normal; display: inline-block; margin-right: 15px; font-size: 14px; }
+.pass-wrap { display: flex; gap: 8px; }
+.btn-sm { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+.filter-btn.active { background-color: #e65100; color: #ffffff; border-color: #e65100; }
+.human-check-box { border: 2px dashed #94a3b8; background-color: #f8fafc; padding: 12px; text-align: center; border-radius: 4px; font-size: 13px; color: #475569; cursor: crosshair; }
+.human-check-box.verified { border-color: #16a34a; border-style: solid; background-color: #f0fdf4; color: #166534; font-weight: bold; }
+.radar-box { border: 1px solid #fdba74; background-color: #fff7ed; padding: 14px; border-radius: 4px; cursor: crosshair; margin-bottom: 15px; }
+.summary-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 12px; margin-bottom: 14px; font-size: 14px; }
+.status-box { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 4px; font-size: 14px; border: 1px solid #cbd5e1; }
+.status-success { background-color: #f0fdf4; border-color: #86efac; color: #166534; }
+.status-error { background-color: #fef2f2; border-color: #fca5a5; color: #991b1b; }
 
 /* Lists & Description Lists (PPT 01) */
 ol, ul { padding-left: 22px; margin-top: 6px; margin-bottom: 12px; line-height: 1.8; color: #475569; }

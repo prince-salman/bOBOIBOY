@@ -36,10 +36,15 @@
     <div class="hero">
       <h1>Galactic Heroes &amp; Guardians</h1>
       <p>Meet the brave young defenders of TAPOPS who safeguard Generation Power Spheras across the cosmos with unique superhuman gifts.</p>
+      <div style="margin-top: 10px;">
+        <button type="button" class="btn btn-sm filter-btn active" data-filter="all">All Characters</button>
+        <button type="button" class="btn btn-alt btn-sm filter-btn" data-filter="earth">Pulau Rintis Squad</button>
+        <button type="button" class="btn btn-alt btn-sm filter-btn" data-filter="space">Cosmic &amp; Sphera</button>
+      </div>
     </div>
 
     <div class="row">
-      <div class="col-4 col-s-6">
+      <div class="col-4 col-s-6 char-col" data-category="earth">
         <div class="card">
           <div class="img-box"><img src="images/boboiboy.png" alt="BoBoiBoy" width="120" height="140"></div>
           <span class="badge">Leader</span>
@@ -53,7 +58,7 @@
         </div>
       </div>
 
-      <div class="col-4 col-s-6">
+      <div class="col-4 col-s-6 char-col" data-category="earth">
         <div class="card">
           <div class="img-box"><img src="images/yaya.png" alt="Yaya" width="120" height="140"></div>
           <span class="badge">Gravity</span>
@@ -67,7 +72,7 @@
         </div>
       </div>
 
-      <div class="col-4 col-s-6">
+      <div class="col-4 col-s-6 char-col" data-category="earth">
         <div class="card">
           <div class="img-box"><img src="images/ying.png" alt="Ying" width="120" height="140"></div>
           <span class="badge">Time</span>
@@ -81,7 +86,7 @@
         </div>
       </div>
 
-      <div class="col-4 col-s-6">
+      <div class="col-4 col-s-6 char-col" data-category="earth">
         <div class="card">
           <div class="img-box"><img src="images/gopal.png" alt="Gopal" width="120" height="140"></div>
           <span class="badge">Matter</span>
@@ -95,7 +100,7 @@
         </div>
       </div>
 
-      <div class="col-4 col-s-6">
+      <div class="col-4 col-s-6 char-col" data-category="space">
         <div class="card">
           <div class="img-box"><img src="images/fang.png" alt="Fang" width="120" height="140"></div>
           <span class="badge">Shadow</span>
@@ -109,7 +114,7 @@
         </div>
       </div>
 
-      <div class="col-4 col-s-6">
+      <div class="col-4 col-s-6 char-col" data-category="space">
         <div class="card">
           <div class="img-box"><img src="images/ochobot.png" alt="Ochobot" width="120" height="140"></div>
           <span class="badge">Sphera</span>
@@ -162,13 +167,95 @@
         </div>
       </div>
     </div>
+    <div class="card">
+      <h2>New Cadet User Registration Form</h2>
+      <p style="margin-bottom: 12px;">Register as an official TAPOPS cadet. Newly validated registrations append dynamically to the roster table below.</p>
+      <form id="registerForm" action="#" method="post" novalidate>
+        <div class="row">
+          <div class="col-6 col-s-12" style="padding-left: 0;">
+            <div class="form-group">
+              <label for="reg-name">Full Name *</label>
+              <input type="text" id="reg-name" class="form-control" placeholder="e.g. Amato Mech" data-hint="Enter your full legal or cadet name." required>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="reg-username">Cadet Username *</label>
+              <input type="text" id="reg-username" class="form-control no-space" placeholder="e.g. cadet_amato" data-hint="Min. 4 characters, no spaces allowed." required>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email Address *</label>
+              <input type="email" id="reg-email" class="form-control" placeholder="cadet@tapops.org" data-hint="Must include a valid @ domain." required>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Phone / Comms Number *</label>
+              <input type="text" id="reg-phone" class="form-control digits-only" placeholder="081234567890" data-hint="Digits only (0-9), minimum 10 digits." required>
+              <span class="field-msg"></span>
+            </div>
+          </div>
+          <div class="col-6 col-s-12" style="padding-right: 0;">
+            <div class="form-group">
+              <label for="reg-pass">Passcode *</label>
+              <input type="password" id="reg-pass" class="form-control" placeholder="Min. 8 characters" data-hint="Create a strong passcode (at least 8 characters)." required>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="reg-confirm">Confirm Passcode *</label>
+              <input type="password" id="reg-confirm" class="form-control" placeholder="Re-enter passcode" data-hint="Must match your passcode exactly." required>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="reg-division">TAPOPS Division *</label>
+              <select id="reg-division" class="form-control" required>
+                <option value="" disabled selected>-- Select Division --</option>
+                <option value="vanguard">Elemental Vanguard Unit</option>
+                <option value="defense">Power Sphera Vault Defense</option>
+                <option value="intel">Galactic Recon &amp; Intelligence</option>
+              </select>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label>Duty Shift *</label>
+              <div class="radio-group">
+                <label><input type="radio" name="shift" value="Morning Patrol" checked> Morning Patrol</label>
+                <label><input type="radio" name="shift" value="Night Watch"> Night Watch</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group checkbox-group">
+          <label for="reg-agree"><input type="checkbox" id="reg-agree" required> I solemnly pledge to protect all Power Spheras. *</label>
+        </div>
+        <button type="submit" class="btn">Register Cadet</button>
+        <button type="button" class="btn btn-alt reset-btn">Reset Form</button>
+      </form>
+      <div id="reg-status" class="status-box"></div>
+    </div>
+
+    <div class="card">
+      <h3>Active Cadet Roster</h3>
+      <div class="table-responsive">
+        <table id="cadet-roster">
+          <thead>
+            <tr><th>Full Name</th><th>Username</th><th>Assigned Division</th><th>Duty Shift</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>BoBoiBoy</td><td>@boboiboy_hero</td><td>Elemental Vanguard Unit</td><td>Morning Patrol</td></tr>
+            <tr><td>Yaya</td><td>@yaya_gravity</td><td>Power Sphera Vault Defense</td><td>Morning Patrol</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <div class="footer">
     <div class="container">
-      <p>&copy; 2026 BoBoiBoy Fan Portal. Web Programming Project 1.</p>
+      <p>&copy; 2026 BoBoiBoy Fan Portal. Web Programming Project 2.</p>
     </div>
   </div>
 
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

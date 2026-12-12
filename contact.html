@@ -42,15 +42,20 @@
     <div class="row">
       <div class="col-8 col-s-12">
         <div class="form-box">
-          <h2>Inquiry Form</h2>
-          <form action="#" method="get" style="margin-top: 15px;">
+          <h2>Contact Us &amp; Inquiry Form</h2>
+          <form id="contactForm" action="#" method="get" style="margin-top: 15px;" novalidate>
             <div class="form-group">
               <label for="fan-name">Full Name *</label>
-              <input type="text" id="fan-name" name="fan-name" class="form-control" placeholder="Your name" required>
+              <input type="text" id="fan-name" name="fan-name" class="form-control" placeholder="Your name" data-hint="Enter at least 2 characters." required>
+              <span class="field-msg"></span>
             </div>
             <div class="form-group">
               <label for="fan-password">Account Passcode *</label>
-              <input type="password" id="fan-password" name="fan-password" class="form-control" placeholder="Min. 8 characters" minlength="8" required>
+              <div class="pass-wrap">
+                <input type="password" id="fan-password" name="fan-password" class="form-control" placeholder="Min. 8 characters" minlength="8" data-hint="Account verification passcode (min. 8 characters)." required>
+                <button type="button" class="btn btn-alt btn-sm toggle-pass-btn" data-target="fan-password">Show</button>
+              </div>
+              <span class="field-msg"></span>
             </div>
             <div class="form-group">
               <label for="fav-element">Favorite Element / Topic *</label>
@@ -64,6 +69,7 @@
                 <option value="leaf">Leaf / Duri</option>
                 <option value="solar">Light / Solar</option>
               </select>
+              <span class="field-msg"></span>
             </div>
             <div class="form-group">
               <label>Message Category *</label>
@@ -75,15 +81,23 @@
             </div>
             <div class="form-group">
               <label for="message">Message Content *</label>
-              <textarea id="message" name="message" class="form-control" rows="4" placeholder="Write your message here..." required></textarea>
+              <textarea id="message" name="message" class="form-control" rows="4" placeholder="Write your message here..." data-hint="Write at least 15 characters." required></textarea>
+              <span class="field-msg"></span>
+              <span id="char-counter" style="display: block; font-size: 12px; color: #64748b;">0 / 250 characters (min. 15)</span>
+            </div>
+            <div class="form-group">
+              <label>Anti-Spam Check (Mouse Move Event) *</label>
+              <div id="contact-human-box" class="human-check-box">Move your mouse across this box to verify you are human</div>
             </div>
             <div class="form-group checkbox-group">
               <label for="terms">
                 <input type="checkbox" id="terms" name="terms" required> I agree to follow community guidelines. *
               </label>
             </div>
-            <button type="submit" class="btn" style="width: 100%;">Submit Message</button>
+            <button type="submit" class="btn">Submit Message</button>
+            <button type="button" class="btn btn-alt reset-btn">Reset Form</button>
           </form>
+          <div id="contact-status" class="status-box"></div>
         </div>
       </div>
 
@@ -114,9 +128,11 @@
 
   <div class="footer">
     <div class="container">
-      <p>&copy; 2026 BoBoiBoy Fan Portal. Web Programming Project 1.</p>
+      <p>&copy; 2026 BoBoiBoy Fan Portal. Web Programming Project 2.</p>
     </div>
   </div>
 
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

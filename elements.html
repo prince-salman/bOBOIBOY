@@ -37,6 +37,11 @@
       <p>Through Power Sphera Ochobot, BoBoiBoy commands seven elements across base, evolved, and dual fusion tiers.</p>
     </div>
 
+    <div id="element-radar" class="radar-box">
+      <strong>Elemental Resonance Radar (Mouse Move Event):</strong> Move your cursor across this bar to scan cosmic zones.
+      <p id="radar-readout" style="margin-top: 6px; font-size: 13px; color: #9a3412;">Waiting for cursor movement inside radar...</p>
+    </div>
+
     <div class="card">
       <h2>Elemental Evolution Hierarchy (Ordered List - Roman &amp; Nested Lists)</h2>
       <ol type="I">
@@ -150,13 +155,68 @@
         </table>
       </div>
     </div>
+    <div class="card">
+      <h2>Forgot Password &amp; Power Watch Recovery Form</h2>
+      <p style="margin-bottom: 12px;">Locked out of your Power Watch account? Verify your identity below to issue a new passcode.</p>
+      <form id="forgotForm" action="#" method="post" novalidate>
+        <div class="row">
+          <div class="col-6 col-s-12" style="padding-left: 0;">
+            <div class="form-group">
+              <label for="forgot-email">Registered Email *</label>
+              <input type="email" id="forgot-email" class="form-control" placeholder="cadet@tapops.org" data-hint="Enter the email registered with your cadet account." required>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="security-q">Security Question *</label>
+              <select id="security-q" class="form-control" required>
+                <option value="" disabled selected>-- Select Security Question --</option>
+                <option value="sphera">Who is your primary Power Sphera partner?</option>
+                <option value="planet">Which home planet were you born on?</option>
+                <option value="drink">What is Tok Aba's signature drink?</option>
+              </select>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="security-a">Security Answer *</label>
+              <input type="text" id="security-a" class="form-control" placeholder="Your answer" data-hint="Provide the matching recovery answer." required>
+              <span class="field-msg"></span>
+            </div>
+          </div>
+          <div class="col-6 col-s-12" style="padding-right: 0;">
+            <div class="form-group">
+              <label for="recovery-pin">4-Digit Recovery PIN *</label>
+              <input type="text" id="recovery-pin" maxlength="4" class="form-control digits-only" placeholder="e.g. 2026" data-hint="Numbers only (4 digits)." required>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="new-pass">New Passcode *</label>
+              <div class="pass-wrap">
+                <input type="password" id="new-pass" class="form-control" placeholder="Min. 8 characters" data-hint="Must be at least 8 characters long." required>
+                <button type="button" class="btn btn-alt btn-sm toggle-pass-btn" data-target="new-pass">Show</button>
+              </div>
+              <span class="field-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="confirm-new-pass">Confirm New Passcode *</label>
+              <input type="password" id="confirm-new-pass" class="form-control" placeholder="Re-enter new passcode" data-hint="Must match your new passcode." required>
+              <span class="field-msg"></span>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn">Reset Passcode</button>
+        <button type="button" class="btn btn-alt reset-btn">Reset Form</button>
+      </form>
+      <div id="forgot-status" class="status-box"></div>
+    </div>
   </div>
 
   <div class="footer">
     <div class="container">
-      <p>&copy; 2026 BoBoiBoy Fan Portal. Web Programming Project 1.</p>
+      <p>&copy; 2026 BoBoiBoy Fan Portal. Web Programming Project 2.</p>
     </div>
   </div>
 
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

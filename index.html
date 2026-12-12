@@ -117,6 +117,42 @@
     </div>
 
     <div class="card">
+      <h3>TAPOPS Cadet Portal Login</h3>
+      <p style="margin-bottom: 12px;">Sign in to your cadet profile using jQuery validation and mouse activity check.</p>
+      <form id="loginForm" action="#" method="post" novalidate>
+        <div class="row">
+          <div class="col-6 col-s-12" style="padding-left: 0;">
+            <div class="form-group">
+              <label for="login-username">Cadet Username *</label>
+              <input type="text" id="login-username" name="login-username" class="form-control no-space" placeholder="e.g. boboiboy_hero" data-hint="Min. 3 characters, spaces are blocked." required>
+              <span class="field-msg"></span>
+            </div>
+          </div>
+          <div class="col-6 col-s-12" style="padding-right: 0;">
+            <div class="form-group">
+              <label for="login-password">Passcode *</label>
+              <div class="pass-wrap">
+                <input type="password" id="login-password" name="login-password" class="form-control" placeholder="Min. 8 characters" data-hint="Enter your 8+ character portal passcode." required>
+                <button type="button" class="btn btn-alt btn-sm toggle-pass-btn" data-target="login-password">Show</button>
+              </div>
+              <span class="field-msg"></span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Security Verification (Mouse Move Event) *</label>
+          <div id="login-human-box" class="human-check-box">Move your mouse across this box to verify you are human</div>
+        </div>
+        <div class="form-group checkbox-group">
+          <label for="remember-me"><input type="checkbox" id="remember-me" name="remember-me"> Remember my cadet session on this browser</label>
+        </div>
+        <button type="submit" class="btn">Login to Portal</button>
+        <button type="button" class="btn btn-alt reset-btn">Reset Form</button>
+      </form>
+      <div id="login-status" class="status-box"></div>
+    </div>
+
+    <div class="card">
       <h3>Live Elements Frame</h3>
       <p style="margin-bottom: 10px;">Embedded preview displaying the Elements database via HTML5 iframe.</p>
       <iframe src="elements.html" name="mainFrame" width="100%" height="320" style="border: 1px solid #cbd5e1; border-radius: 4px;">
@@ -127,9 +163,11 @@
 
   <div class="footer">
     <div class="container">
-      <p>&copy; 2026 BoBoiBoy Fan Portal. Web Programming Project 1.</p>
+      <p>&copy; 2026 BoBoiBoy Fan Portal. Web Programming Project 2.</p>
     </div>
   </div>
 
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
