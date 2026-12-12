@@ -119,29 +119,29 @@
       </div>
     </div>
     <div class="card">
-      <h2>Official Merchandise &amp; Ticket Purchasing Form</h2>
-      <p style="margin-bottom: 12px;">Order official BoBoiBoy collectibles or Movie Blu-Ray editions with instant jQuery total calculation.</p>
+      <h2>Item Purchasing Form</h2>
+      <p style="margin-bottom: 12px;">Select an item and quantity below. The total price updates automatically.</p>
       <form id="purchaseForm" action="#" method="post" novalidate>
         <div class="row">
           <div class="col-6 col-s-12" style="padding-left: 0;">
             <div class="form-group">
               <label for="buyer-name">Customer Full Name *</label>
-              <input type="text" id="buyer-name" class="form-control" placeholder="e.g. Salman" data-hint="Enter recipient name for delivery." required>
+              <input type="text" id="buyer-name" class="form-control" placeholder="e.g. Salman" data-hint="Enter your full name." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
-              <label for="buyer-email">Delivery Email *</label>
-              <input type="email" id="buyer-email" class="form-control" placeholder="fan@example.com" data-hint="Order receipt will be sent here." required>
+              <label for="buyer-email">Email Address *</label>
+              <input type="email" id="buyer-email" class="form-control" placeholder="fan@example.com" data-hint="Enter a valid email address." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
               <label for="item-select">Select Item *</label>
               <select id="item-select" class="form-control order-calc" required>
-                <option value="" data-price="0" disabled selected>-- Choose Merchandise --</option>
-                <option value="cap" data-price="18">BoBoiBoy Classic Dino Cap ($18.00)</option>
-                <option value="hoodie" data-price="35">Halilintar Elemental Hoodie ($35.00)</option>
-                <option value="bluray" data-price="22">BoBoiBoy Movie 2 Blu-Ray Collector ($22.00)</option>
-                <option value="mug" data-price="12">Tok Aba Kokotiam Ceramic Mug ($12.00)</option>
+                <option value="" data-price="0" disabled selected>-- Choose Item --</option>
+                <option value="cap" data-price="18">BoBoiBoy Dino Cap ($18.00)</option>
+                <option value="hoodie" data-price="35">Halilintar Hoodie ($35.00)</option>
+                <option value="bluray" data-price="22">BoBoiBoy Movie 2 Blu-Ray ($22.00)</option>
+                <option value="mug" data-price="12">Tok Aba Kokotiam Mug ($12.00)</option>
               </select>
               <span class="field-msg"></span>
             </div>
@@ -149,32 +149,32 @@
           <div class="col-6 col-s-12" style="padding-right: 0;">
             <div class="form-group">
               <label for="item-qty">Quantity (1 - 20) *</label>
-              <input type="text" id="item-qty" value="1" class="form-control digits-only order-calc" placeholder="1" data-hint="Digits only (1 to 20 units)." required>
+              <input type="text" id="item-qty" value="1" class="form-control digits-only order-calc" placeholder="1" data-hint="Numbers only (1 to 20)." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
-              <label>Shipping Speed *</label>
+              <label>Shipping Method *</label>
               <div class="radio-group">
-                <label><input type="radio" name="shipping" value="0" class="order-calc" checked> Standard Courier ($0)</label>
-                <label><input type="radio" name="shipping" value="8" class="order-calc"> Express TAPOPS ($8)</label>
+                <label><input type="radio" name="shipping" value="0" class="order-calc" checked> Standard ($0)</label>
+                <label><input type="radio" name="shipping" value="8" class="order-calc"> Express ($8)</label>
               </div>
             </div>
             <div class="form-group">
               <label for="promo-code">Promo Code (Optional)</label>
-              <input type="text" id="promo-code" class="form-control order-calc" placeholder="Enter promo code" data-hint="Try code TAPOPS10 for 10% off subtotal.">
+              <input type="text" id="promo-code" class="form-control order-calc" placeholder="Enter promo code" data-hint="Use TAPOPS10 for 10% discount.">
               <span class="field-msg"></span>
             </div>
             <div class="form-group checkbox-group">
-              <label for="gift-wrap"><input type="checkbox" id="gift-wrap" class="order-calc"> Add Monsta Gift Box (+$3.00)</label>
+              <label for="gift-wrap"><input type="checkbox" id="gift-wrap" class="order-calc"> Add Gift Box (+$3.00)</label>
             </div>
           </div>
         </div>
-        <div id="order-summary" class="summary-box"><strong>Live Order Summary:</strong> Select an item to compute total.</div>
+        <div id="order-summary" class="summary-box"><strong>Order Summary:</strong> Select an item to see the total.</div>
         <div class="form-group checkbox-group">
-          <label for="purchase-confirm"><input type="checkbox" id="purchase-confirm" required> I confirm the order details and shipping method above. *</label>
+          <label for="purchase-confirm"><input type="checkbox" id="purchase-confirm" required> I confirm my order details above. *</label>
         </div>
         <button type="submit" class="btn">Place Order</button>
-        <button type="button" class="btn btn-alt reset-btn">Clear Order</button>
+        <button type="button" class="btn btn-alt reset-btn">Reset</button>
       </form>
       <div id="purchase-status" class="status-box"></div>
     </div>

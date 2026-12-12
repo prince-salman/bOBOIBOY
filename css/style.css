@@ -1,11 +1,9 @@
-/* Style based on Web Programming Lecture Materials (Weeks 1 - 6) */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.6; color: #333333; background-color: #f8fafc; }
 a { color: #e65100; text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { max-width: 100%; height: auto; display: block; }
 
-/* Header & Navigation (PPT 02 & PPT 06) */
 .header { background-color: #e65100; color: #ffffff; padding: 15px 20px; }
 .header h1 { font-size: 24px; }
 .navbar { background-color: #ffffff; border-bottom: 2px solid #e2e8f0; padding: 0 15px; }
@@ -15,12 +13,10 @@ img { max-width: 100%; height: auto; display: block; }
 .navbar li a:hover { background-color: #ffe0b2; color: #e65100; text-decoration: none; }
 .navbar li a.active { background-color: #e65100; color: #ffffff; text-decoration: none; }
 
-/* 12-Column Responsive Grid System (PPT 06 Slide 30 - 34) */
 .container { max-width: 1140px; margin: 0 auto; padding: 10px 15px; }
 .row::after { content: ""; clear: both; display: table; }
-[class*="col-"] { float: left; padding: 12px; width: 100%; /* Mobile First */ }
+[class*="col-"] { float: left; padding: 12px; width: 100%; }
 
-/* Tablet Breakpoint (PPT 06 Slide 33) */
 @media only screen and (min-width: 600px) {
   .col-s-3 { width: 25%; }
   .col-s-4 { width: 33.33%; }
@@ -28,7 +24,6 @@ img { max-width: 100%; height: auto; display: block; }
   .col-s-12 { width: 100%; }
 }
 
-/* Desktop Breakpoint (PPT 06 Slide 34) */
 @media only screen and (min-width: 768px) {
   .col-3 { width: 25%; }
   .col-4 { width: 33.33%; }
@@ -37,7 +32,6 @@ img { max-width: 100%; height: auto; display: block; }
   .col-12 { width: 100%; }
 }
 
-/* Box Model Cards (PPT 05 & PPT 06 Slide 31-32) */
 .card {
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
@@ -60,7 +54,6 @@ img { max-width: 100%; height: auto; display: block; }
   margin-bottom: 8px;
 }
 
-/* Hero Section (PPT 05) */
 .hero {
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
@@ -87,7 +80,6 @@ img { max-width: 100%; height: auto; display: block; }
 .btn-alt { background-color: #f1f5f9; color: #333333; border: 1px solid #cbd5e1; }
 .btn-alt:hover { background-color: #e2e8f0; }
 
-/* Character & Media Presentation (PPT 02 & PPT 05) */
 .img-box {
   background-color: #f1f5f9;
   border: 1px solid #cbd5e1;
@@ -110,14 +102,12 @@ img { max-width: 100%; height: auto; display: block; }
 .meta-info li { margin-bottom: 4px; }
 .meta-info strong { color: #0f172a; }
 
-/* Tables (PPT 02) */
 .table-responsive { width: 100%; overflow-x: auto; margin-top: 10px; }
 table { width: 100%; border-collapse: collapse; background-color: #ffffff; }
 th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; font-size: 14px; }
 th { background-color: #f1f5f9; font-weight: bold; color: #0f172a; }
 tr:hover { background-color: #fff3e0; }
 
-/* Forms & Interactive Validation (Project 2) */
 .form-group { margin-bottom: 14px; }
 .form-group label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 5px; }
 .form-control {
@@ -147,13 +137,11 @@ tr:hover { background-color: #fff3e0; }
 .status-success { background-color: #f0fdf4; border-color: #86efac; color: #166534; }
 .status-error { background-color: #fef2f2; border-color: #fca5a5; color: #991b1b; }
 
-/* Lists & Description Lists (PPT 01) */
 ol, ul { padding-left: 22px; margin-top: 6px; margin-bottom: 12px; line-height: 1.8; color: #475569; }
 li { margin-bottom: 5px; }
 dl { margin-top: 6px; margin-bottom: 12px; line-height: 1.7; color: #475569; }
 dt { font-weight: bold; color: #0f172a; margin-top: 8px; }
 dd { margin-left: 18px; margin-bottom: 6px; }
 
-/* Footer (PPT 06 Slide 32) */
 .footer { background-color: #0f172a; color: #ffffff; text-align: center; font-size: 13px; padding: 20px 15px; margin-top: 30px; }
 .footer a { color: #ff9800; }

@@ -38,8 +38,8 @@
     </div>
 
     <div id="element-radar" class="radar-box">
-      <strong>Elemental Resonance Radar (Mouse Move Event):</strong> Move your cursor across this bar to scan cosmic zones.
-      <p id="radar-readout" style="margin-top: 6px; font-size: 13px; color: #9a3412;">Waiting for cursor movement inside radar...</p>
+      <strong>Element Coordinate Tracker:</strong> Move your mouse inside this box to check cursor coordinates.
+      <p id="radar-readout" style="margin-top: 6px; font-size: 13px; color: #9a3412;">Move your mouse here to see coordinates...</p>
     </div>
 
     <div class="card">
@@ -156,29 +156,29 @@
       </div>
     </div>
     <div class="card">
-      <h2>Forgot Password &amp; Power Watch Recovery Form</h2>
-      <p style="margin-bottom: 12px;">Locked out of your Power Watch account? Verify your identity below to issue a new passcode.</p>
+      <h2>Forgot Password Form</h2>
+      <p style="margin-bottom: 12px;">Forgot your password? Fill out your email, security question, and PIN to set a new password.</p>
       <form id="forgotForm" action="#" method="post" novalidate>
         <div class="row">
           <div class="col-6 col-s-12" style="padding-left: 0;">
             <div class="form-group">
               <label for="forgot-email">Registered Email *</label>
-              <input type="email" id="forgot-email" class="form-control" placeholder="cadet@tapops.org" data-hint="Enter the email registered with your cadet account." required>
+              <input type="email" id="forgot-email" class="form-control" placeholder="boboiboy@tapops.org" data-hint="Enter your registered email." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
               <label for="security-q">Security Question *</label>
               <select id="security-q" class="form-control" required>
                 <option value="" disabled selected>-- Select Security Question --</option>
-                <option value="sphera">Who is your primary Power Sphera partner?</option>
-                <option value="planet">Which home planet were you born on?</option>
-                <option value="drink">What is Tok Aba's signature drink?</option>
+                <option value="sphera">Who is your Power Sphera partner?</option>
+                <option value="planet">Which home planet are you from?</option>
+                <option value="drink">What is Tok Aba's famous drink?</option>
               </select>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
               <label for="security-a">Security Answer *</label>
-              <input type="text" id="security-a" class="form-control" placeholder="Your answer" data-hint="Provide the matching recovery answer." required>
+              <input type="text" id="security-a" class="form-control" placeholder="Your answer" data-hint="Type your security answer." required>
               <span class="field-msg"></span>
             </div>
           </div>
@@ -189,21 +189,21 @@
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
-              <label for="new-pass">New Passcode *</label>
+              <label for="new-pass">New Password *</label>
               <div class="pass-wrap">
-                <input type="password" id="new-pass" class="form-control" placeholder="Min. 8 characters" data-hint="Must be at least 8 characters long." required>
+                <input type="password" id="new-pass" class="form-control" placeholder="Min. 8 characters" data-hint="At least 8 characters." required>
                 <button type="button" class="btn btn-alt btn-sm toggle-pass-btn" data-target="new-pass">Show</button>
               </div>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
-              <label for="confirm-new-pass">Confirm New Passcode *</label>
-              <input type="password" id="confirm-new-pass" class="form-control" placeholder="Re-enter new passcode" data-hint="Must match your new passcode." required>
+              <label for="confirm-new-pass">Confirm New Password *</label>
+              <input type="password" id="confirm-new-pass" class="form-control" placeholder="Re-enter password" data-hint="Must match your new password." required>
               <span class="field-msg"></span>
             </div>
           </div>
         </div>
-        <button type="submit" class="btn">Reset Passcode</button>
+        <button type="submit" class="btn">Reset Password</button>
         <button type="button" class="btn btn-alt reset-btn">Reset Form</button>
       </form>
       <div id="forgot-status" class="status-box"></div>

@@ -27,7 +27,6 @@ $(document).ready(function () {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
-  /* 1. FOCUS & BLUR EVENTS: Field guidance and immediate validation */
   $(".form-control").focus(function () {
     var hint = $(this).data("hint");
     if (hint) {
@@ -42,28 +41,27 @@ $(document).ready(function () {
     var val = $.trim($el.val());
     $el.removeClass("input-focus");
     if ($el.prop("required") && val === "") {
-      setFieldState($el, "error", "This field is required.");
+      setFieldState($el, "error", "Please fill out this field.");
     } else if ($el.attr("type") === "email" && val !== "" && !isValidEmail(val)) {
       setFieldState($el, "error", "Please enter a valid email address.");
     } else if (val !== "") {
-      setFieldState($el, "valid", "Looks good.");
+      setFieldState($el, "valid", "Valid.");
     } else {
       setFieldState($el, "", "");
     }
   });
 
-  /* 2. KEYPRESS EVENT: Input restrictions and real-time counter */
   $(".no-space").keypress(function (e) {
     if (e.which === 32) {
       e.preventDefault();
-      setFieldState($(this), "error", "Spaces are not allowed in this field.");
+      setFieldState($(this), "error", "Spaces are not allowed.");
     }
   });
 
   $(".digits-only").keypress(function (e) {
     if (e.which !== 0 && (e.which < 48 || e.which > 57)) {
       e.preventDefault();
-      setFieldState($(this), "error", "Digits only (0-9) are allowed.");
+      setFieldState($(this), "error", "Numbers only (0-9).");
     }
   });
 
@@ -75,7 +73,6 @@ $(document).ready(function () {
     }
   });
 
-  /* 3. MOUSE MOVE EVENT: Human verification & elemental radar */
   $(".human-check-box").mousemove(function () {
     var $box = $(this);
     if ($box.data("verified") === true) {
@@ -85,9 +82,9 @@ $(document).ready(function () {
     $box.data("moves", moves);
     if (moves >= 8) {
       $box.data("verified", true).addClass("verified");
-      $box.text("Human Verified (Mouse movement confirmed)");
+      $box.text("Verified! Mouse check complete.");
     } else {
-      $box.text("Move mouse inside this box to verify (" + moves + "/8)");
+      $box.text("Keep moving your mouse here (" + moves + "/8)");
     }
   });
 
@@ -96,11 +93,10 @@ $(document).ready(function () {
     var relX = Math.round(e.pageX - offset.left);
     var relY = Math.round(e.pageY - offset.top);
     var width = $(this).outerWidth();
-    var zone = relX < width / 3 ? "Lightning / Wind Zone" : (relX < (2 * width) / 3 ? "Earth / Fire Zone" : "Water / Leaf / Light Zone");
-    $("#radar-readout").html("<strong>Cursor Coordinates:</strong> X=" + relX + "px, Y=" + relY + "px &mdash; <strong>Sector:</strong> " + zone);
+    var zone = relX < width / 3 ? "Lightning / Wind" : (relX < (2 * width) / 3 ? "Earth / Fire" : "Water / Leaf / Light");
+    $("#radar-readout").html("<strong>Cursor Position:</strong> X=" + relX + "px, Y=" + relY + "px | <strong>Element Group:</strong> " + zone);
   });
 
-  /* 4. CLICK EVENT: Password toggles, filters, and form resets */
   $(".toggle-pass-btn").click(function () {
     var targetId = $(this).data("target");
     var $input = $("#" + targetId);
@@ -132,19 +128,18 @@ $(document).ready(function () {
     $form.find(".field-msg").removeClass("error valid").text("");
     $form.closest(".card, .form-box").find(".status-box").hide();
     $form.find(".human-check-box").data("moves", 0).data("verified", false).removeClass("verified")
-      .text("Move your mouse across this box to verify you are human");
+      .text("Move your mouse inside this box to verify");
     if ($("#order-summary").length) {
       updateOrderTotal();
     }
   });
 
-  /* 5. CHANGE EVENT: Select updates, password matching & price calculator */
   $("#reg-division").change(function () {
     var val = $(this).val();
     var notes = {
-      vanguard: "Focuses on front-line elemental offense and rapid interception.",
-      defense: "Specializes in shield barriers and Power Sphera vault security.",
-      intel: "Handles cosmic navigation, sensor decoding, and stealth missions."
+      vanguard: "Main combat team using elemental attacks.",
+      defense: "Protects the Power Sphera storage vault.",
+      intel: "Handles scouting, radar checks, and navigation."
     };
     setFieldState($(this), "valid", notes[val] || "Division selected.");
   });
@@ -159,12 +154,12 @@ $(document).ready(function () {
   });
 
   $("#security-q").change(function () {
-    setFieldState($(this), "valid", "Security question selected. Enter your answer below.");
+    setFieldState($(this), "valid", "Question selected. Type your answer below.");
   });
 
   $("#fav-element").change(function () {
     var topic = $("#fav-element option:selected").text();
-    setFieldState($(this), "valid", "Inquiry will be routed to the " + topic + " desk.");
+    setFieldState($(this), "valid", "Selected topic: " + topic);
   });
 
   function updateOrderTotal() {
@@ -178,7 +173,7 @@ $(document).ready(function () {
     var discount = promo === "TAPOPS10" ? subtotal * 0.1 : 0;
     var total = subtotal - discount + (price > 0 ? shipping + giftWrap : 0);
     $("#order-summary").html(
-      "<strong>Live Order Summary:</strong> Subtotal: $" + subtotal.toFixed(2) +
+      "<strong>Order Summary:</strong> Subtotal: $" + subtotal.toFixed(2) +
       " | Discount: -$" + discount.toFixed(2) +
       " | Shipping &amp; Add-ons: $" + (price > 0 ? (shipping + giftWrap).toFixed(2) : "0.00") +
       " | <strong>Total: $" + total.toFixed(2) + "</strong>"
@@ -186,7 +181,6 @@ $(document).ready(function () {
   }
   $(".order-calc").on("change keyup", updateOrderTotal);
 
-  /* FORM 1: Login Form (index.html) */
   $("#loginForm").submit(function (e) {
     e.preventDefault();
     var user = $.trim($("#login-username").val());
@@ -199,22 +193,21 @@ $(document).ready(function () {
       valid = false;
     }
     if (pass.length < 8) {
-      setFieldState($("#login-password"), "error", "Passcode must be at least 8 characters.");
+      setFieldState($("#login-password"), "error", "Password must be at least 8 characters.");
       valid = false;
     }
     if (!humanOk) {
-      showStatus($("#login-status"), false, "Please move your mouse inside the Human Verification box before logging in.");
+      showStatus($("#login-status"), false, "Please move your mouse inside the verification box first.");
       return;
     }
     if (!valid) {
-      showStatus($("#login-status"), false, "Please fix the highlighted fields above.");
+      showStatus($("#login-status"), false, "Please fix the red fields above.");
       return;
     }
-    var rememberMsg = $("#remember-me").is(":checked") ? "Session saved for this browser." : "Temporary session active.";
-    showStatus($("#login-status"), true, "<strong>Login Successful!</strong> Welcome back, Cadet " + user + ". " + rememberMsg);
+    var rememberMsg = $("#remember-me").is(":checked") ? "Your login is remembered." : "Logged in for this session.";
+    showStatus($("#login-status"), true, "<strong>Login Successful!</strong> Welcome, " + user + ". " + rememberMsg);
   });
 
-  /* FORM 2: User Registration Form (characters.html) */
   $("#registerForm").submit(function (e) {
     e.preventDefault();
     var name = $.trim($("#reg-name").val());
@@ -234,16 +227,15 @@ $(document).ready(function () {
       if (!isValidEmail(email)) {
         setFieldState($("#reg-email"), "error", "Enter a valid email address.");
       }
-      showStatus($("#reg-status"), false, "Please complete all required registration fields accurately (Phone min 10 digits, Passcode min 8 chars, Agreement checked).");
+      showStatus($("#reg-status"), false, "Please fill all required fields correctly (phone min 10 digits, password min 8 characters, and check the box).");
       return;
     }
     $("#cadet-roster tbody").append(
       "<tr><td>" + name + "</td><td>@" + username + "</td><td>" + divisionText + "</td><td>" + shift + "</td></tr>"
     );
-    showStatus($("#reg-status"), true, "<strong>Registration Complete!</strong> Cadet @" + username + " has been added to the Active Roster table below.");
+    showStatus($("#reg-status"), true, "<strong>Registration Saved!</strong> User @" + username + " was added to the table below.");
   });
 
-  /* FORM 3: Forgot Password Form (elements.html) */
   $("#forgotForm").submit(function (e) {
     e.preventDefault();
     var email = $.trim($("#forgot-email").val());
@@ -255,19 +247,18 @@ $(document).ready(function () {
 
     if (!isValidEmail(email) || !question || answer.length < 2 || !/^\d{4}$/.test(pin) || newPass.length < 8 || newPass !== confirmNew) {
       if (!/^\d{4}$/.test(pin)) {
-        setFieldState($("#recovery-pin"), "error", "Recovery PIN must be exactly 4 digits.");
+        setFieldState($("#recovery-pin"), "error", "PIN must be 4 digits.");
       }
       if (newPass !== confirmNew) {
-        setFieldState($("#confirm-new-pass"), "error", "New passcodes do not match.");
+        setFieldState($("#confirm-new-pass"), "error", "Passwords do not match.");
       }
-      showStatus($("#forgot-status"), false, "Verification failed. Check email, security answer, 4-digit PIN, and matching 8+ character passcodes.");
+      showStatus($("#forgot-status"), false, "Please check your email, security answer, 4-digit PIN, and matching 8+ character passwords.");
       return;
     }
     var refCode = "BBB-" + Math.floor(1000 + Math.random() * 9000);
-    showStatus($("#forgot-status"), true, "<strong>Passcode Updated!</strong> Recovery reference <strong>" + refCode + "</strong> issued for " + email + ".");
+    showStatus($("#forgot-status"), true, "<strong>Password Updated!</strong> Reset code: <strong>" + refCode + "</strong> for " + email + ".");
   });
 
-  /* FORM 4: Item Purchasing Form (series.html) */
   $("#purchaseForm").submit(function (e) {
     e.preventDefault();
     var buyer = $.trim($("#buyer-name").val());
@@ -281,19 +272,18 @@ $(document).ready(function () {
     var promo = $.trim($("#promo-code").val()).toUpperCase();
 
     if (buyer === "" || !isValidEmail(email) || !item || qty < 1 || qty > 20 || !$("#purchase-confirm").is(":checked")) {
-      showStatus($("#purchase-status"), false, "Please enter buyer name, valid email, select an item, choose quantity (1-20), and confirm order terms.");
+      showStatus($("#purchase-status"), false, "Please enter your name, valid email, item, quantity (1-20), and check the confirmation box.");
       return;
     }
     var subtotal = price * qty;
     var discount = promo === "TAPOPS10" ? subtotal * 0.1 : 0;
     var total = subtotal - discount + shipping + giftWrap;
     showStatus($("#purchase-status"), true,
-      "<strong>Order Confirmed!</strong> Receipt for <strong>" + buyer + "</strong>:<br>" +
-      qty + "x " + itemName + " &mdash; Total Paid: <strong>$" + total.toFixed(2) + "</strong> (Confirmation sent to " + email + ")."
+      "<strong>Order Placed!</strong> Buyer: <strong>" + buyer + "</strong><br>" +
+      qty + "x " + itemName + " - Total: <strong>$" + total.toFixed(2) + "</strong> (Receipt sent to " + email + ")."
     );
   });
 
-  /* FORM 5: Contact Us Form (contact.html) */
   $("#contactForm").submit(function (e) {
     e.preventDefault();
     var name = $.trim($("#fan-name").val());
@@ -304,13 +294,13 @@ $(document).ready(function () {
 
     if (name.length < 2 || pass.length < 8 || !fav || msg.length < 15 || !$("#terms").is(":checked")) {
       if (msg.length < 15) {
-        setFieldState($("#message"), "error", "Message must be at least 15 characters long.");
+        setFieldState($("#message"), "error", "Message must be at least 15 characters.");
       }
-      showStatus($("#contact-status"), false, "Please fill all required fields (Passcode 8+ chars, Message 15+ chars, Agreement checked).");
+      showStatus($("#contact-status"), false, "Please fill all required fields (password 8+ chars, message 15+ chars, and check the box).");
       return;
     }
     if (!humanOk) {
-      showStatus($("#contact-status"), false, "Please move your mouse across the Human Verification box before submitting.");
+      showStatus($("#contact-status"), false, "Please move your mouse inside the verification box first.");
       return;
     }
     var category = $("input[name='category']:checked").val();

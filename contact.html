@@ -42,17 +42,17 @@
     <div class="row">
       <div class="col-8 col-s-12">
         <div class="form-box">
-          <h2>Contact Us &amp; Inquiry Form</h2>
+          <h2>Contact Us Form</h2>
           <form id="contactForm" action="#" method="get" style="margin-top: 15px;" novalidate>
             <div class="form-group">
               <label for="fan-name">Full Name *</label>
-              <input type="text" id="fan-name" name="fan-name" class="form-control" placeholder="Your name" data-hint="Enter at least 2 characters." required>
+              <input type="text" id="fan-name" name="fan-name" class="form-control" placeholder="Your name" data-hint="At least 2 characters." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
-              <label for="fan-password">Account Passcode *</label>
+              <label for="fan-password">Password *</label>
               <div class="pass-wrap">
-                <input type="password" id="fan-password" name="fan-password" class="form-control" placeholder="Min. 8 characters" minlength="8" data-hint="Account verification passcode (min. 8 characters)." required>
+                <input type="password" id="fan-password" name="fan-password" class="form-control" placeholder="Min. 8 characters" minlength="8" data-hint="At least 8 characters." required>
                 <button type="button" class="btn btn-alt btn-sm toggle-pass-btn" data-target="fan-password">Show</button>
               </div>
               <span class="field-msg"></span>
@@ -86,8 +86,8 @@
               <span id="char-counter" style="display: block; font-size: 12px; color: #64748b;">0 / 250 characters (min. 15)</span>
             </div>
             <div class="form-group">
-              <label>Anti-Spam Check (Mouse Move Event) *</label>
-              <div id="contact-human-box" class="human-check-box">Move your mouse across this box to verify you are human</div>
+              <label>Mouse Verification *</label>
+              <div id="contact-human-box" class="human-check-box">Move your mouse inside this box to verify</div>
             </div>
             <div class="form-group checkbox-group">
               <label for="terms">

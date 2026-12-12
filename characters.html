@@ -168,50 +168,50 @@
       </div>
     </div>
     <div class="card">
-      <h2>New Cadet User Registration Form</h2>
-      <p style="margin-bottom: 12px;">Register as an official TAPOPS cadet. Newly validated registrations append dynamically to the roster table below.</p>
+      <h2>User Registration Form</h2>
+      <p style="margin-bottom: 12px;">Fill in the form below to register as a new member. Registered users will appear in the table below.</p>
       <form id="registerForm" action="#" method="post" novalidate>
         <div class="row">
           <div class="col-6 col-s-12" style="padding-left: 0;">
             <div class="form-group">
               <label for="reg-name">Full Name *</label>
-              <input type="text" id="reg-name" class="form-control" placeholder="e.g. Amato Mech" data-hint="Enter your full legal or cadet name." required>
+              <input type="text" id="reg-name" class="form-control" placeholder="e.g. Amato Mech" data-hint="Enter your full name." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
-              <label for="reg-username">Cadet Username *</label>
-              <input type="text" id="reg-username" class="form-control no-space" placeholder="e.g. cadet_amato" data-hint="Min. 4 characters, no spaces allowed." required>
+              <label for="reg-username">Username *</label>
+              <input type="text" id="reg-username" class="form-control no-space" placeholder="e.g. amato1" data-hint="Min. 4 characters, no spaces." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
               <label for="reg-email">Email Address *</label>
-              <input type="email" id="reg-email" class="form-control" placeholder="cadet@tapops.org" data-hint="Must include a valid @ domain." required>
+              <input type="email" id="reg-email" class="form-control" placeholder="amato@tapops.org" data-hint="Enter a valid email address." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
-              <label for="reg-phone">Phone / Comms Number *</label>
-              <input type="text" id="reg-phone" class="form-control digits-only" placeholder="081234567890" data-hint="Digits only (0-9), minimum 10 digits." required>
+              <label for="reg-phone">Phone Number *</label>
+              <input type="text" id="reg-phone" class="form-control digits-only" placeholder="081234567890" data-hint="Numbers only (min. 10 digits)." required>
               <span class="field-msg"></span>
             </div>
           </div>
           <div class="col-6 col-s-12" style="padding-right: 0;">
             <div class="form-group">
-              <label for="reg-pass">Passcode *</label>
-              <input type="password" id="reg-pass" class="form-control" placeholder="Min. 8 characters" data-hint="Create a strong passcode (at least 8 characters)." required>
+              <label for="reg-pass">Password *</label>
+              <input type="password" id="reg-pass" class="form-control" placeholder="Min. 8 characters" data-hint="At least 8 characters." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
-              <label for="reg-confirm">Confirm Passcode *</label>
-              <input type="password" id="reg-confirm" class="form-control" placeholder="Re-enter passcode" data-hint="Must match your passcode exactly." required>
+              <label for="reg-confirm">Confirm Password *</label>
+              <input type="password" id="reg-confirm" class="form-control" placeholder="Re-enter password" data-hint="Must match your password." required>
               <span class="field-msg"></span>
             </div>
             <div class="form-group">
-              <label for="reg-division">TAPOPS Division *</label>
+              <label for="reg-division">Team Division *</label>
               <select id="reg-division" class="form-control" required>
                 <option value="" disabled selected>-- Select Division --</option>
-                <option value="vanguard">Elemental Vanguard Unit</option>
-                <option value="defense">Power Sphera Vault Defense</option>
-                <option value="intel">Galactic Recon &amp; Intelligence</option>
+                <option value="vanguard">Elemental Combat Team</option>
+                <option value="defense">Defense &amp; Guard Team</option>
+                <option value="intel">Scout &amp; Recon Team</option>
               </select>
               <span class="field-msg"></span>
             </div>
@@ -225,24 +225,24 @@
           </div>
         </div>
         <div class="form-group checkbox-group">
-          <label for="reg-agree"><input type="checkbox" id="reg-agree" required> I solemnly pledge to protect all Power Spheras. *</label>
+          <label for="reg-agree"><input type="checkbox" id="reg-agree" required> I agree to the community rules. *</label>
         </div>
-        <button type="submit" class="btn">Register Cadet</button>
-        <button type="button" class="btn btn-alt reset-btn">Reset Form</button>
+        <button type="submit" class="btn">Register</button>
+        <button type="button" class="btn btn-alt reset-btn">Reset</button>
       </form>
       <div id="reg-status" class="status-box"></div>
     </div>
 
     <div class="card">
-      <h3>Active Cadet Roster</h3>
+      <h3>Registered Members</h3>
       <div class="table-responsive">
         <table id="cadet-roster">
           <thead>
-            <tr><th>Full Name</th><th>Username</th><th>Assigned Division</th><th>Duty Shift</th></tr>
+            <tr><th>Full Name</th><th>Username</th><th>Division</th><th>Shift</th></tr>
           </thead>
           <tbody>
-            <tr><td>BoBoiBoy</td><td>@boboiboy_hero</td><td>Elemental Vanguard Unit</td><td>Morning Patrol</td></tr>
-            <tr><td>Yaya</td><td>@yaya_gravity</td><td>Power Sphera Vault Defense</td><td>Morning Patrol</td></tr>
+            <tr><td>BoBoiBoy</td><td>@boboiboy_hero</td><td>Elemental Combat Team</td><td>Morning Patrol</td></tr>
+            <tr><td>Yaya</td><td>@yaya_gravity</td><td>Defense &amp; Guard Team</td><td>Morning Patrol</td></tr>
           </tbody>
         </table>
       </div>
